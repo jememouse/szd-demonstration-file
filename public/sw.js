@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nonstandard-mfg-deck-v1';
+const CACHE_NAME = 'nonstandard-mfg-deck-v2';
 const PRECACHE_URLS = [
   '/',
   '/vendor/three.min.js',
@@ -8,7 +8,11 @@ const PRECACHE_URLS = [
   '/images/slide-03.webp',
   '/images/slide-04.webp',
   '/images/slide-05.webp',
-  '/images/slide-06.webp'
+  '/images/slide-06.webp',
+  '/images/slide-07.webp',
+  '/images/slide-08.webp',
+  '/images/slide-09.webp',
+  '/images/slide-10.webp'
 ];
 
 self.addEventListener('install', (event) => {
