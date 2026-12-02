@@ -618,9 +618,15 @@ svg g.tip-target.tip-on{transform:scale(1.045)}
 #ixLbClose{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 18px;font-weight:700;font-size:14px;min-height:44px;cursor:pointer}
 #ixLbClose:hover{background:var(--accent);border-color:var(--accent)}
 @media (prefers-reduced-motion: reduce){.tip-target,.ovcard,.btn,.cbtn,.ticks button{transition:none}.tip-on{transform:none}svg text.tip-target.tip-on,svg g.tip-target.tip-on{transform:none}}
+.brand-logo{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:40;display:inline-flex;align-items:center;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.06);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,opacity .2s ease}
+.brand-logo:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.brand-logo img{display:block;height:38px;width:auto}
+@media (prefers-color-scheme: dark){.brand-logo{background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.25);box-shadow:0 4px 16px rgba(0,0,0,.35)}}
+@media (max-width: 760px){.brand-logo{top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));padding:4px 8px;border-radius:9px}.brand-logo img{height:28px}}
 </style>
 </head>
 <body>
+<a class="brand-logo" href="https://heyijiapack.com" target="_blank" rel="noopener" aria-label="盒艺家 heyijiapack.com"><img src="/vendor/heyijiapack-logo.png" alt="盒艺家 · 让每个好产品都有好包装" /></a>
 <div class="deck">
   <div class="stage" id="stage">
 
