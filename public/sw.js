@@ -1,0 +1,64 @@
+const CACHE_NAME = 'nonstandard-mfg-deck-v1';
+const PRECACHE_URLS = [
+  '/',
+  '/vendor/three.min.js',
+  '/vendor/heyijiapack-logo.webp',
+  '/images/slide-01.webp',
+  '/images/slide-02.webp',
+  '/images/slide-03.webp',
+  '/images/slide-04.webp',
+  '/images/slide-05.webp',
+  '/images/slide-06.webp'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // 静态资源（图片、JS）：缓存优先，后台回源
+  if (url.pathname.startsWith('/images/') || url.pathname.startsWith('/vendor/')) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
+  // HTML 主文档：网络优先，断网时回退缓存
+  event.respondWith(
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/')))
+  );
+});
