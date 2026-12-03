@@ -1025,43 +1025,105 @@ svg g.tip-target.tip-on{transform:scale(1.045)}
         <div class="card"><span class="tag">报价时效</span><div class="big" style="font-size:clamp(22px,2.7vw,32px);white-space:nowrap">2–3 天 <span class="accent">→</span> 3 秒</div><p style="margin-top:6px">告别人工层层核价等待，参数化引擎实时透明计价</p></div>
         <div class="card"><span class="tag">协作链路</span><div class="big" style="font-size:clamp(22px,2.7vw,32px);white-space:nowrap">多头割裂 <span class="accent">→</span> 一站闭环</div><p style="margin-top:6px">设计、刀模、打样、大货与物流在同一平台跑通</p></div>
       </div>
-      <div class="viz" role="img" aria-label="传统包装定制与非标智造平台流程对比图：上方传统模式需经找设计、问业务员、等核价2-3天、凑高起订量、多头跟物流五段割裂空转；下方非标智造平台在线选型、3秒报价、自动刀模与24h打样、1个起订智能排产、一站交付，效率呈代际差异">
-        <p class="viz-title">图：代际差异对比 —— 传统多头割裂（数天沟通空转） VS 非标智造平台（分钟级在线闭环）</p>
-        <div class="viz-scroll"><svg viewBox="0 0 900 206" style="min-width:680px">
+      <div class="viz" role="img" aria-label="传统包装定制与非标智造平台流程对比图：上方传统模式需3-7天沟通空转（人工核价2-3天、高起订量500-1000+）；中间突出三大代际参数跃迁；下方非标智造平台实现分钟级在线闭环（3秒报价、24h打样、1个起订）">
+        <p class="viz-title">图：代际差异全景对比 —— 传统多头割裂 VS 非标智造闭环</p>
+        <div class="viz-scroll"><svg viewBox="0 0 900 318" style="min-width:680px">
           <defs>
+            <linearGradient id="gOldBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8c857b" stop-opacity=".10"/><stop offset="100%" stop-color="#c9331b" stop-opacity=".07"/></linearGradient>
+            <linearGradient id="gNewBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0e6b62" stop-opacity=".11"/><stop offset="100%" stop-color="#0e7ea8" stop-opacity=".09"/></linearGradient>
             <marker id="mD10g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
             <marker id="mD10t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--teal)"/></marker>
           </defs>
-          <!-- 传统模式 -->
-          <text x="16" y="24" style="font-size:13px;font-weight:900;fill:var(--muted)">❌ 传统印刷模式：沟通断层 · 耗时 3–7 天才能下单</text>
-          <g opacity=".82">
-            <rect x="16" y="34" width="152" height="46" rx="10" style="fill:var(--surface2);stroke:var(--line);stroke-width:1.4"/><text class="vs2" x="92" y="54" text-anchor="middle" style="font-weight:700">外找设计公司</text><text class="vs2" x="92" y="70" text-anchor="middle">不懂结构与出血</text>
-            <path d="M170,57 h18" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#mD10g)"/>
-            <rect x="192" y="34" width="152" height="46" rx="10" style="fill:var(--surface2);stroke:var(--line);stroke-width:1.4"/><text class="vs2" x="268" y="54" text-anchor="middle" style="font-weight:700">业务员人工核价</text><text class="vs2" x="268" y="70" text-anchor="middle">来回等 2–3 天</text>
-            <path d="M346,57 h18" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#mD10g)"/>
-            <rect x="368" y="34" width="152" height="46" rx="10" style="fill:var(--surface2);stroke:var(--line);stroke-width:1.4"/><text class="vs2" x="444" y="54" text-anchor="middle" style="font-weight:700">反复修改刀模</text><text class="vs2" x="444" y="70" text-anchor="middle">口头传话易出错</text>
-            <path d="M522,57 h18" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#mD10g)"/>
-            <rect x="544" y="34" width="152" height="46" rx="10" style="fill:var(--surface2);stroke:var(--line);stroke-width:1.4"/><text class="vs2" x="620" y="54" text-anchor="middle" style="font-weight:700">硬凑高起订量</text><text class="vs2" x="620" y="70" text-anchor="middle">500–1000+ 压库存</text>
-            <path d="M698,57 h18" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#mD10g)"/>
-            <rect x="720" y="34" width="164" height="46" rx="10" style="fill:var(--surface2);stroke:var(--line);stroke-width:1.4"/><text class="vs2" x="802" y="54" text-anchor="middle" style="font-weight:700">多头对接物流</text><text class="vs2" x="802" y="70" text-anchor="middle">出问题互相推诿</text>
+
+          <!-- ===== 上泳道：传统印刷模式 ===== -->
+          <rect x="8" y="8" width="884" height="114" rx="16" fill="url(#gOldBg)" style="stroke:var(--line);stroke-width:1.2"/>
+          <rect x="8" y="8" width="6" height="114" rx="3" style="fill:var(--muted);opacity:.7"/>
+          <text x="26" y="32" style="font-size:14.5px;font-weight:900;fill:var(--ink)">传统标准印厂模式</text>
+          <text x="164" y="32" style="font-size:12.5px;fill:var(--muted)">多头沟通断层 · 摩擦损耗极高</text>
+          <rect x="706" y="16" width="174" height="24" rx="12" style="fill:var(--accent);opacity:.14"/>
+          <text x="793" y="32" text-anchor="middle" style="font-size:12px;font-weight:900;fill:var(--accent)">⏱ 下单空转 3–7 天</text>
+
+          <!-- 传统 5 节点 -->
+          <g>
+            <rect x="24" y="46" width="154" height="64" rx="11" style="fill:var(--surface);stroke:var(--line);stroke-width:1.3"/>
+            <text x="101" y="68" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--muted)">外找设计公司</text>
+            <rect x="44" y="78" width="114" height="22" rx="11" style="fill:var(--surface2)"/><text x="101" y="93" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:var(--muted)">不懂结构与出血</text>
+            <path d="M180,78 h14" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#mD10g)"/>
+
+            <rect x="198" y="46" width="154" height="64" rx="11" style="fill:var(--surface);stroke:var(--accent);stroke-width:1.4;stroke-dasharray:4 3"/>
+            <text x="275" y="68" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--muted)">业务员人工核价</text>
+            <rect x="216" y="78" width="118" height="22" rx="11" style="fill:var(--accent);opacity:.13"/><text x="275" y="93" text-anchor="middle" style="font-size:12px;font-weight:900;fill:var(--accent)">苦等 2–3 天</text>
+            <path d="M354,78 h14" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#mD10g)"/>
+
+            <rect x="372" y="46" width="154" height="64" rx="11" style="fill:var(--surface);stroke:var(--line);stroke-width:1.3"/>
+            <text x="449" y="68" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--muted)">人工反复改刀模</text>
+            <rect x="394" y="78" width="110" height="22" rx="11" style="fill:var(--surface2)"/><text x="449" y="93" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:var(--muted)">口头传话易错</text>
+            <path d="M528,78 h14" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#mD10g)"/>
+
+            <rect x="546" y="46" width="154" height="64" rx="11" style="fill:var(--surface);stroke:var(--accent);stroke-width:1.4;stroke-dasharray:4 3"/>
+            <text x="623" y="68" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--muted)">硬凑高起订量</text>
+            <rect x="560" y="78" width="126" height="22" rx="11" style="fill:var(--accent);opacity:.13"/><text x="623" y="93" text-anchor="middle" style="font-size:12px;font-weight:900;fill:var(--accent)">500–1000+ 压货</text>
+            <path d="M702,78 h14" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:4 3" marker-end="url(#mD10g)"/>
+
+            <rect x="720" y="46" width="158" height="64" rx="11" style="fill:var(--surface);stroke:var(--line);stroke-width:1.3"/>
+            <text x="799" y="68" text-anchor="middle" style="font-size:13px;font-weight:700;fill:var(--muted)">多头对接物流</text>
+            <rect x="738" y="78" width="122" height="22" rx="11" style="fill:var(--surface2)"/><text x="799" y="93" text-anchor="middle" style="font-size:11.5px;font-weight:700;fill:var(--muted)">责任割裂难追溯</text>
           </g>
-          <!-- 非标智造平台 -->
-          <text x="16" y="114" style="font-size:13px;font-weight:900;fill:var(--teal)">✅ 非标智造平台：参数贯通 · 分钟级在线下单闭环</text>
-          <path id="d10flow" d="M92,150 H802" fill="none" stroke="none"/>
+
+          <!-- ===== 中间核心差异跃迁带 ===== -->
+          <line x1="20" y1="146" x2="880" y2="146" style="stroke:var(--line);stroke-width:1.2;stroke-dasharray:5 4"/>
+          <rect x="68" y="132" width="224" height="28" rx="14" style="fill:var(--surface);stroke:var(--accent);stroke-width:1.6"/>
+          <text x="180" y="150" text-anchor="middle" style="font-size:12.5px;font-weight:900;fill:var(--accent)">⚡ 核价：2–3 天 → 3 秒</text>
+          <rect x="332" y="132" width="236" height="28" rx="14" style="fill:var(--surface);stroke:var(--gold);stroke-width:1.6"/>
+          <text x="450" y="150" text-anchor="middle" style="font-size:12.5px;font-weight:900;fill:var(--gold)">📦 起订：500–1000+ → 1 个</text>
+          <rect x="608" y="132" width="224" height="28" rx="14" style="fill:var(--surface);stroke:var(--teal);stroke-width:1.6"/>
+          <text x="720" y="150" text-anchor="middle" style="font-size:12.5px;font-weight:900;fill:var(--teal)">🧪 打样：多日往返 → 24 小时</text>
+
+          <!-- ===== 下泳道：非标智造平台 ===== -->
+          <rect x="8" y="170" width="884" height="122" rx="16" fill="url(#gNewBg)" style="stroke:var(--teal);stroke-width:1.6"/>
+          <rect x="8" y="170" width="6" height="122" rx="3" style="fill:var(--teal)"/>
+          <text x="26" y="195" style="font-size:14.5px;font-weight:900;fill:var(--teal)">数字化非标智造平台</text>
+          <text x="176" y="195" style="font-size:12.5px;fill:var(--muted)">参数贯通全链路 · 消灭进厂前摩擦损耗</text>
+          <rect x="700" y="178" width="180" height="24" rx="12" style="fill:var(--teal)"/>
+          <text x="790" y="194" text-anchor="middle" style="font-size:12px;font-weight:900;fill:#fff">🚀 分钟级在线下单闭环</text>
+
+          <path id="d10flow" d="M101,244 H799" fill="none" stroke="none"/>
           <circle r="4.5" style="fill:var(--accent)"><animateMotion dur="4.2s" repeatCount="indefinite"><mpath href="#d10flow"/></animateMotion></circle>
           <circle r="3.5" style="fill:var(--teal)"><animateMotion dur="4.2s" begin="2.1s" repeatCount="indefinite"><mpath href="#d10flow"/></animateMotion></circle>
+
+          <!-- 智造 5 节点 -->
           <g>
-            <rect class="nodeteal" x="16" y="124" width="152" height="52" rx="10"/><text class="vt" x="92" y="146" text-anchor="middle" style="font-size:13.5px">在线选型配参数</text><text class="vs2" x="92" y="164" text-anchor="middle" style="font-weight:700">AI 顾问翻译需求</text>
-            <path class="flowline-t anim-dash" d="M170,150 h18" marker-end="url(#mD10t)"/>
-            <rect class="nodebox" x="192" y="124" width="152" height="52" rx="10" style="stroke:var(--accent);stroke-width:1.8"/><text class="vt" x="268" y="146" text-anchor="middle" style="font-size:13.5px;fill:var(--accent)">3 秒实时报价</text><text class="vs2" x="268" y="164" text-anchor="middle" style="font-weight:700">透明动态核算</text>
-            <path class="flowline-t anim-dash" d="M346,150 h18" marker-end="url(#mD10t)"/>
-            <rect class="nodebox" x="368" y="124" width="152" height="52" rx="10"/><text class="vt" x="444" y="146" text-anchor="middle" style="font-size:13.5px">自动刀模 + 打样</text><text class="vs2" x="444" y="164" text-anchor="middle" style="font-weight:700">CAM 印前检 · 24h</text>
-            <path class="flowline-t anim-dash" d="M522,150 h18" marker-end="url(#mD10t)"/>
-            <rect class="nodegold" x="544" y="124" width="152" height="52" rx="10"/><text class="vt" x="620" y="146" text-anchor="middle" style="font-size:13.5px">1 个起订排产</text><text class="vs2" x="620" y="164" text-anchor="middle" style="font-weight:700">AI 全局路由产线</text>
-            <path class="flowline-t anim-dash" d="M698,150 h18" marker-end="url(#mD10t)"/>
-            <rect class="nodeteal" x="720" y="124" width="164" height="52" rx="10"/><text class="vt" x="802" y="146" text-anchor="middle" style="font-size:13.5px">一站式履约复购</text><text class="vs2" x="802" y="164" text-anchor="middle" style="font-weight:700">装柜测算 · 参数复用</text>
+            <rect x="24" y="210" width="154" height="70" rx="12" style="fill:var(--surface);stroke:var(--teal);stroke-width:1.8"/>
+            <text x="101" y="236" text-anchor="middle" style="font-size:15px;font-weight:900;fill:var(--teal)">AI 翻译需求</text>
+            <text x="101" y="255" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--ink)">在线选型配参数</text>
+            <text x="101" y="271" text-anchor="middle" style="font-size:11px;fill:var(--muted)">零门槛小白可用</text>
+            <path class="flowline-t anim-dash" d="M180,244 h14" marker-end="url(#mD10t)"/>
+
+            <rect x="198" y="210" width="154" height="70" rx="12" style="fill:var(--surface);stroke:var(--accent);stroke-width:2.2"/>
+            <text x="275" y="236" text-anchor="middle" style="font-size:16px;font-weight:900;fill:var(--accent)">3 秒实时报价</text>
+            <text x="275" y="255" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--ink)">参数化动态核算</text>
+            <text x="275" y="271" text-anchor="middle" style="font-size:11px;fill:var(--muted)">材质工艺透明联动</text>
+            <path class="flowline-t anim-dash" d="M354,244 h14" marker-end="url(#mD10t)"/>
+
+            <rect x="372" y="210" width="154" height="70" rx="12" style="fill:var(--surface);stroke:var(--teal);stroke-width:1.8"/>
+            <text x="449" y="236" text-anchor="middle" style="font-size:16px;font-weight:900;fill:var(--teal)">24h 数码打样</text>
+            <text x="449" y="255" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--ink)">自动刀模 + 印前检</text>
+            <text x="449" y="271" text-anchor="middle" style="font-size:11px;fill:var(--muted)">CAM 校验零出错</text>
+            <path class="flowline-t anim-dash" d="M528,244 h14" marker-end="url(#mD10t)"/>
+
+            <rect x="546" y="210" width="154" height="70" rx="12" style="fill:var(--surface);stroke:var(--gold);stroke-width:2.2"/>
+            <text x="623" y="236" text-anchor="middle" style="font-size:16px;font-weight:900;fill:var(--gold)">1 个起订排产</text>
+            <text x="623" y="255" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--ink)">AI 全局路由产线</text>
+            <text x="623" y="271" text-anchor="middle" style="font-size:11px;fill:var(--muted)">按需生产零压货</text>
+            <path class="flowline-t anim-dash" d="M702,244 h14" marker-end="url(#mD10t)"/>
+
+            <rect x="720" y="210" width="158" height="70" rx="12" style="fill:var(--surface);stroke:var(--teal);stroke-width:1.8"/>
+            <text x="799" y="236" text-anchor="middle" style="font-size:15px;font-weight:900;fill:var(--teal)">一站履约复购</text>
+            <text x="799" y="255" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--ink)">装柜测算 · DDP 到门</text>
+            <text x="799" y="271" text-anchor="middle" style="font-size:11px;fill:var(--muted)">历史参数一键复用</text>
           </g>
-          <text class="vs2" x="450" y="198" text-anchor="middle" style="font-weight:700">核心本质：不是“印得更快”，而是用参数化与在线化消灭了订单进厂前的全部摩擦损耗</text>
+
+          <text class="vs2" x="450" y="310" text-anchor="middle" style="font-weight:700">核心本质：不是“机器印得更快”，而是用参数化与在线化消灭了订单进厂前的全部摩擦损耗</text>
         </svg></div>
       </div>
       <div class="tablewrap">
