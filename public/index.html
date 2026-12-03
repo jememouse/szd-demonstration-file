@@ -654,13 +654,33 @@ svg g.tip-target.tip-on{transform:scale(1.045)}
 :root[data-theme="light"] .metric-block h3.mtitle .mtag{color:#fff}
 :root[data-theme="light"] .viz .onbar{fill:#fff}
 .slideclock.over{color:var(--accent);font-weight:900}
+.thumb-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-behavior:smooth;scrollbar-width:thin}
+.thumb-strip.collapsed{display:none}
+.tcard{position:relative;flex:0 0 132px;display:flex;flex-direction:column;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;overflow:hidden;padding:0;text-align:left;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;min-height:0;min-width:0}
+.tcard:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.tcard.now{border-color:var(--accent);box-shadow:0 0 0 2px rgba(201,51,27,.22)}
+.tcard.next{border-color:var(--teal);box-shadow:0 0 0 2px rgba(14,107,98,.22)}
+.tcard-stage{position:relative;width:132px;height:72px;overflow:hidden;background:var(--bg);pointer-events:none}
+.tcard-canvas{position:absolute;top:0;left:0;width:960px;padding:18px 24px;transform:scale(0.1375);transform-origin:top left;pointer-events:none}
+.tcard-foot{display:flex;align-items:center;gap:4px;padding:3px 6px;background:var(--surface);border-top:1px solid var(--line);font-size:10.5px;line-height:1.25;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard-foot .tn{font-weight:900;color:var(--ink);flex:none}
+.tcard-foot .tt{overflow:hidden;text-overflow:ellipsis}
+.tcard-badge{position:absolute;top:4px;right:4px;z-index:2;font-size:9.5px;font-weight:900;padding:1px 5px;border-radius:999px;background:var(--teal);color:#fff;letter-spacing:.03em;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.tcard.now .tcard-badge{background:var(--accent)}
+#tickPreview{position:fixed;z-index:95;width:288px;background:var(--surface);border:1.5px solid var(--teal);border-radius:12px;overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.28);pointer-events:none;display:none}
+#tickPreview.show{display:block}
+#tickPreview .tp-stage{position:relative;width:288px;height:162px;overflow:hidden;background:var(--bg)}
+#tickPreview .tp-canvas{position:absolute;top:0;left:0;width:960px;padding:20px 26px;transform:scale(0.3);transform-origin:top left}
+#tickPreview .tp-foot{padding:7px 10px;border-top:1px solid var(--line);font-size:12px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+#tickPreview .tp-foot span:last-child{color:var(--muted);font-weight:500;flex:none}
+@media (max-width: 760px){.tcard{flex:0 0 108px}.tcard-stage{width:108px;height:60px}.tcard-canvas{transform:scale(0.1125)}#tickPreview{display:none!important}}
 @media (max-width: 760px){.brand-logo{top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));padding:4px 8px;border-radius:9px}.brand-logo img{height:28px}.slide{padding-top:max(54px,6vh)}}
 @media print{
   :root, :root[data-theme="dark"]{--bg:#ffffff;--surface:#ffffff;--surface2:#f4f3ef;--ink:#191817;--muted:#555;--line:#d9d4c8;--accent:#c9331b;--accent-ink:#fff;--teal:#0e6b62}
   html,body{height:auto!important;overflow:visible!important;background:#fff!important}
   .deck{position:static!important;display:block!important}
   .stage{overflow:visible!important;position:static!important}
-  .controls,.notes-drawer,.overlay,.img-alert,#ixTip,#ixLightbox,.fx-bg,.fx-wrap,.cover-actions{display:none!important}
+  .controls,.notes-drawer,.overlay,.img-alert,#ixTip,#ixLightbox,#tickPreview,.fx-bg,.fx-wrap,.cover-actions{display:none!important}
   .brand-logo{position:fixed;top:8px;right:12px;box-shadow:none!important}
   .slide{display:block!important;position:static!important;overflow:visible!important;padding:24px 20px!important;page-break-after:always;break-after:page}
   .slide:last-of-type{page-break-after:auto;break-after:auto}
@@ -2584,6 +2604,7 @@ svg g.tip-target.tip-on{transform:scale(1.045)}
   </div>
 
   <div class="controls">
+    <div class="thumb-strip" id="thumbStrip" role="region" aria-label="页面微缩图导航条"></div>
     <div class="progress" aria-hidden="true"><i id="progFill"></i></div>
     <div class="ticks" id="ticks" role="group" aria-label="页码快捷跳转"></div>
     <div class="ctlrow">
@@ -2593,6 +2614,7 @@ svg g.tip-target.tip-on{transform:scale(1.045)}
       <span class="slideclock" id="slideClock"></span>
       <span class="spacer"></span>
       <span class="timerbox"><span class="lbl">排练计时</span><span class="t" id="timerText">00:00 / 20:00</span><button class="cbtn" id="btnTimer" aria-pressed="false">▶ <span class="txt">开始</span></button><button class="cbtn" id="btnTimerReset">↺</button></span>
+      <button class="cbtn" id="btnThumbs" title="展开/收起微缩图导航 (M)" aria-pressed="true">🎞 <span class="txt">缩略图</span></button>
       <button class="cbtn" id="btnTheme" title="切换浅色/深色模式 (T)">🌓 <span class="txt">主题</span></button>
       <button class="cbtn" id="btnFs" title="全屏演示 (F)" aria-pressed="false">⛶ <span class="txt">全屏</span></button>
       <button class="cbtn" id="btnNotes" aria-pressed="false">备注</button>
@@ -2600,6 +2622,8 @@ svg g.tip-target.tip-on{transform:scale(1.045)}
     </div>
   </div>
 </div>
+
+<div id="tickPreview" aria-hidden="true"><div class="tp-stage"><div class="tp-canvas" id="tpCanvas"></div></div><div class="tp-foot"><span id="tpTitle"></span><span id="tpTime"></span></div></div>
 
 <div class="overlay" id="overview" role="dialog" aria-label="全部页面总览">
   <h2>全部 32 页 · 20 分钟</h2>
@@ -2650,12 +2674,97 @@ svg g.tip-target.tip-on{transform:scale(1.045)}
   var slideClock = document.getElementById('slideClock');
 
   var tickBtns = [];
+  var thumbStrip = document.getElementById('thumbStrip');
+  var btnThumbs = document.getElementById('btnThumbs');
+  var tickPreview = document.getElementById('tickPreview');
+  var tpCanvas = document.getElementById('tpCanvas');
+  var tpTitle = document.getElementById('tpTitle');
+  var tpTime = document.getElementById('tpTime');
+  var thumbCards = [];
+
+  function cloneSlidePreview(slideEl){
+    var inner = slideEl.querySelector('.slide-inner');
+    if (!inner) return null;
+    var c = inner.cloneNode(true);
+    c.querySelectorAll('canvas, script, .fx-panel, .fx-bg').forEach(function(n){ n.remove(); });
+    c.querySelectorAll('[id]').forEach(function(n){ n.removeAttribute('id'); });
+    c.querySelectorAll('img').forEach(function(im){ im.loading = 'lazy'; });
+    return c;
+  }
+
+  function hydrateThumb(card, i){
+    if (card.dataset.hydrated) return;
+    card.dataset.hydrated = '1';
+    var box = card.querySelector('.tcard-canvas');
+    var c = cloneSlidePreview(slides[i]);
+    if (box && c) box.appendChild(c);
+  }
+
+  var thumbIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){
+        hydrateThumb(en.target, parseInt(en.target.dataset.idx, 10));
+        thumbIO.unobserve(en.target);
+      }
+    });
+  }, { root: thumbStrip, rootMargin: '220px' }) : null;
+
+  var previewHideTimer = null;
+  function showPreview(i, anchorEl){
+    if (!tickPreview || window.innerWidth <= 760) return;
+    if (previewHideTimer){ clearTimeout(previewHideTimer); previewHideTimer = null; }
+    tpCanvas.innerHTML = '';
+    var c = cloneSlidePreview(slides[i]);
+    if (c) tpCanvas.appendChild(c);
+    var s = slides[i];
+    tpTitle.textContent = (i + 1) + '. ' + s.getAttribute('data-title');
+    tpTime.textContent = s.getAttribute('data-start') + '–' + s.getAttribute('data-end');
+    var r = anchorEl.getBoundingClientRect();
+    var pw = 288, left = Math.max(10, Math.min(window.innerWidth - pw - 10, r.left + r.width / 2 - pw / 2));
+    var bottom = Math.max(12, window.innerHeight - r.top + 10);
+    tickPreview.style.left = left + 'px';
+    tickPreview.style.bottom = bottom + 'px';
+    tickPreview.classList.add('show');
+  }
+  function hidePreview(){
+    if (!tickPreview) return;
+    previewHideTimer = setTimeout(function(){ tickPreview.classList.remove('show'); }, 80);
+  }
+
   slides.forEach(function(s, i){
     var b = document.createElement('button');
     b.setAttribute('aria-label', '跳到第 ' + (i+1) + ' 页：' + s.getAttribute('data-title'));
     b.addEventListener('click', function(){ goTo(i); });
+    b.addEventListener('mouseenter', function(){ showPreview(i, b); });
+    b.addEventListener('mouseleave', hidePreview);
+    b.addEventListener('focus', function(){ showPreview(i, b); });
+    b.addEventListener('blur', hidePreview);
     ticks.appendChild(b); tickBtns.push(b);
+
+    var tc = document.createElement('button');
+    tc.className = 'tcard';
+    tc.dataset.idx = i;
+    tc.setAttribute('aria-label', '微缩图跳到第 ' + (i+1) + ' 页：' + s.getAttribute('data-title'));
+    tc.innerHTML = '<span class="tcard-badge" hidden></span><div class="tcard-stage"><div class="tcard-canvas"></div></div><div class="tcard-foot"><span class="tn">' + (i+1) + '</span><span class="tt"></span></div>';
+    tc.querySelector('.tt').textContent = s.getAttribute('data-title');
+    tc.addEventListener('click', function(){ hidePreview(); goTo(i); });
+    tc.addEventListener('mouseenter', function(){ showPreview(i, tc); });
+    tc.addEventListener('mouseleave', hidePreview);
+    thumbStrip.appendChild(tc);
+    thumbCards.push(tc);
+    if (thumbIO) thumbIO.observe(tc); else hydrateThumb(tc, i);
   });
+
+  function toggleThumbs(){
+    var collapsed = thumbStrip.classList.toggle('collapsed');
+    btnThumbs.setAttribute('aria-pressed', collapsed ? 'false' : 'true');
+    if (!collapsed && thumbCards[cur]){
+      hydrateThumb(thumbCards[cur], cur);
+      if (thumbCards[cur + 1]) hydrateThumb(thumbCards[cur + 1], cur + 1);
+      thumbCards[cur].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }
+  btnThumbs.addEventListener('click', toggleThumbs);
   var ovGrid = document.getElementById('ovGrid');
   slides.forEach(function(s, i){
     var b = document.createElement('button');
@@ -2685,6 +2794,22 @@ svg g.tip-target.tip-on{transform:scale(1.045)}
       b.classList.toggle('done', i < cur);
       b.classList.toggle('now', i === cur);
     });
+    thumbCards.forEach(function(tc, i){
+      var isNow = (i === cur), isNext = (i === cur + 1);
+      tc.classList.toggle('now', isNow);
+      tc.classList.toggle('next', isNext);
+      var badge = tc.querySelector('.tcard-badge');
+      if (badge){
+        if (isNow){ badge.textContent = '当前'; badge.hidden = false; }
+        else if (isNext){ badge.textContent = '下一页'; badge.hidden = false; }
+        else { badge.hidden = true; }
+      }
+      if (Math.abs(i - cur) <= 3) hydrateThumb(tc, i);
+    });
+    if (!thumbStrip.classList.contains('collapsed') && thumbCards[cur]){
+      var targetCard = thumbCards[Math.min(cur + 1, total - 1)] || thumbCards[cur];
+      targetCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
     Array.prototype.forEach.call(ovGrid.children, function(c, i){ c.classList.toggle('now', i === cur); });
     pageNum.textContent = (cur + 1) + ' / ' + total;
     progFill.style.width = ((cur + 1) / total * 100) + '%';
@@ -2730,6 +2855,7 @@ svg g.tip-target.tip-on{transform:scale(1.045)}
     else if (e.key === 'o' || e.key === 'O'){ toggleOverview(); }
     else if (e.key === 'n' || e.key === 'N'){ toggleNotes(); }
     else if (e.key === 't' || e.key === 'T'){ toggleTheme(); }
+    else if (e.key === 'm' || e.key === 'M'){ toggleThumbs(); }
     else if (e.key === 'f' || e.key === 'F'){ toggleFullscreen(); }
     else if (e.key === 'Escape'){ closeOverview(); }
   });
