@@ -1,10 +1,11 @@
-const CACHE_NAME = 'nonstandard-mfg-deck-v15';
+const CACHE_NAME = 'nonstandard-mfg-deck-v16';
 const PRECACHE_URLS = [
   '/',
   '/vendor/three.min.js',
   '/vendor/heyijiapack-logo.webp',
   '/vendor/qr-ppt.webp',
   '/vendor/qr-heyijiapack.webp',
+  '/vendor/qr-wechat.webp',
   '/images/geo-seo-dashboard.webp',
   '/images/base-01-plaque.webp',
   '/images/expert-chu.webp',
