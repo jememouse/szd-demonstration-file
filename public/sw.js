@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nonstandard-mfg-deck-v7';
+const CACHE_NAME = 'nonstandard-mfg-deck-v8';
 const PRECACHE_URLS = [
   '/',
   '/vendor/three.min.js',
@@ -10,6 +10,7 @@ const PRECACHE_URLS = [
   '/images/expert-pu.webp',
   '/images/expert-chen.webp',
   '/images/expert-li.webp',
+  '/images/director-yu.webp',
   '/images/slide-01.webp',
   '/images/slide-02.webp',
   '/images/slide-03.webp',
